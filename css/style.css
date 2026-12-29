@@ -1,12 +1,10 @@
 /* ===== Шрифты (как в макете Figma) ===== */
 /* FoglihtenNo06 — заголовки (SIL OFL) */
-@font-face{font-family:"FoglihtenNo06";src:local("FoglihtenNo06"),url(../fonts/foglihtenno06.woff2) format("woff2");font-weight:100 900;font-display:block} /* одно начертание: диапазон весов, чтобы браузер не рисовал «жирный» для 500 */
+@font-face{font-family:"FoglihtenNo06";src:local("FoglihtenNo06"),url(../fonts/foglihtenno06.woff2) format("woff2");font-weight:100 900;font-display:block}
 /* Source Serif Pro — основной текст */
 @font-face{font-family:"Source Serif Pro";src:url(../fonts/sourceserifpro-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
 @font-face{font-family:"Source Serif Pro";src:url(../fonts/sourceserifpro-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
-/* Equilibrist — меню.
-   Установленный в системе шрифт «Equilibrist» используется напрямую (font-family ниже).
-   Для посетителей без установленного шрифта — файл в fonts/: equilibrist-light.otf (.ttf или .woff2). */
+/* Equilibrist — меню */
 @font-face{font-family:"Equilibrist Web";src:url(../fonts/equilibrist-light.woff2) format("woff2"),url(../fonts/equilibrist-light.otf) format("opentype"),url(../fonts/equilibrist-light.ttf) format("truetype");font-weight:300;font-display:block}
 /* Noto Sans Display Light — текст про грант */
 @font-face{font-family:"Noto Sans Display";src:url(../fonts/notosansdisplay-300-cyr.woff2) format("woff2");font-weight:300;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
@@ -19,14 +17,11 @@
     --py  — 1px макета по вертикали   (растягивается по высоте экрана)
     --ps  — 1px для размеров шрифтов и картинок: меньшее из двух,
             чтобы ничего не наезжало и не вылезало за экран.
-  Так страница без прокрутки занимает и 1920×1080 (16:9), и 1920×1200 (16:10),
-  и любое другое десктопное разрешение.
 */
 :root{
   --vx: calc(100vw / 1440);
   --hy: calc(100vh / 898);
   --hs: min(var(--vx), var(--hy));
-  /* 1px Figma: макет в Figma шириной 744px, вёрстка считается от 1440 → ×1.93548 */
   --fig-h: calc(var(--hs) * 1.93548);
   --bg:#040203;
   --text:#f4efec;
@@ -42,7 +37,7 @@ a{color:inherit;text-decoration:none}
 .page{
   --py: calc(100vh / var(--H));
   --ps: min(var(--vx), var(--py));
-  --fig: calc(var(--ps) * 1.93548);   /* размеры шрифтов — прямо из Figma */
+  --fig: calc(var(--ps) * 1.93548);
   position:relative;
   width:100vw;
   height:100vh;
@@ -52,10 +47,6 @@ a{color:inherit;text-decoration:none}
 @supports (height:100dvh){ .page{ height:100dvh; --py: calc(100dvh / var(--H)); } }
 
 /* ===== Шапка (одинаковая на всех страницах) ===== */
-/* Блок .logo = видимый рисунок логотипа по макету (153px при ширине 1440).
-   У файла logo.png вокруг рисунка прозрачные поля — переменные ниже их компенсируют:
-   --logo-l / --logo-t — поле слева / сверху, --logo-w — ширина рисунка (всё в долях ширины файла).
-   Если логотип обрезан вплотную к рисунку, поставь 0, 0 и 1. */
 .logo{
   --logo-l:0.1973;
   --logo-t:0.125;
@@ -87,9 +78,7 @@ a{color:inherit;text-decoration:none}
   letter-spacing:0;
   text-transform:uppercase;
 }
-/* Подчёркивание при наведении у всех пунктов меню — прорисовывается слева направо */
 .nav a{position:absolute;top:0;white-space:nowrap}
-/* места пунктов — как в макете */
 .nav a:nth-child(1){left:calc(319 * var(--vx))}
 .nav a:nth-child(2){left:calc(658.5 * var(--vx))}
 .nav a:nth-child(3){left:calc(1061 * var(--vx))}
@@ -146,14 +135,35 @@ a{color:inherit;text-decoration:none}
 .page--home .grant p{white-space:nowrap}
 .page--home .grant{text-shadow:0 0 6px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.9)}
 
+/* ===== Новые логотипы партнёров (правый верхний угол) ===== */
+.page--home .partner-logos{
+  z-index:6;
+  right:calc(54 * var(--vx));
+  top:calc(34 * var(--hy));
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:calc(35 * var(--hs));
+}
+.page--home .partner-logo{
+  display:block;
+  background:#fff;
+  object-fit:contain;
+  height:auto;
+}
+.page--home .partner-logo--fond{
+  width:calc(240 * var(--hs));
+}
+.page--home .partner-logo--platform{
+  width:calc(190 * var(--hs));
+}
+
 /* ===== 1. О нас — «что мы делаем?» ===== */
 .page--about{
   --H:898;
-  --blur-pad:40px;                 /* запас, чтобы размытие не «съедало» край фото */
+  --blur-pad:40px;
   background:#030204;
 }
-/* Фото хлеба (вертикальное, как в Figma), кадрировано по макету:
-   ширина 1463px при макете 1440, левый край −13px, низ уходит на 522px ниже экрана. */
 .page--about::before{
   content:"";
   position:absolute;
@@ -193,9 +203,6 @@ a{color:inherit;text-decoration:none}
 
 /* ===== 2. Наша продукция ===== */
 .page--products{ --H:1135; }
-/* Контент продукции масштабируется одним коэффициентом и центрируется:
-   хлеб и текст стоят так же близко друг к другу, как в макете, на любом соотношении сторон.
-   Координата по X = центр экрана + (X_макета − 720) × --ps */
 .page--products .title{
   left:50%;
   top:calc(187 * var(--py));
@@ -270,6 +277,9 @@ a{color:inherit;text-decoration:none}
   .page--about .title{font-size:clamp(44px,13vw,72px)}
   .page--home{ background-position:55% 100%; background-size:auto 70vh; justify-content:flex-start; text-align:left; align-items:flex-start }
   .page--home .title{font-size:clamp(28px,8vw,44px);line-height:1.1;white-space:normal}
+  .page--home .partner-logos{flex-direction:row;align-items:center;gap:12px;margin-top:16px;align-self:flex-start}
+  .page--home .partner-logo--fond{width:120px}
+  .page--home .partner-logo--platform{width:100px}
   .page--home .grant{margin-top:auto;font-size:11px;line-height:1.5;text-align:center;align-self:stretch;background:rgba(0,0,0,.55);padding:12px;border-radius:4px}
   .page--home .grant p{white-space:normal}
   .page--about .copy{font-size:15px;line-height:23px}

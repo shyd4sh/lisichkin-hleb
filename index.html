@@ -7,7 +7,7 @@
 <link rel="preload" href="fonts/equilibrist-light.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fonts/foglihtenno06.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/sourceserifpro-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <main class="page page--home">
@@ -17,6 +17,12 @@
     <a href="products.html">Продукция</a>
     <a href="contacts.html">Контакты</a>
   </nav>
+
+  <!-- Новые логотипы партнёров (инлайн-размеры, как .deco в kis-snack) -->
+  <div class="abs partner-logos" style="right:calc(50 * var(--vx)); top:calc(30 * var(--hy)); z-index:6; display:flex; flex-direction:column; align-items:flex-end; gap:calc(30 * var(--ps));">
+    <img class="partner-logo partner-logo--fond" src="assets/logo-fond.webp" alt="Фонд содействия инновациям" style="width:calc(240 * var(--ps)); height:auto; display:block; background:#fff; object-fit:contain;">
+    <img class="partner-logo partner-logo--platform" src="assets/logo-platform.webp" alt="Платформа университетского технологического предпринимательства" style="width:calc(200 * var(--ps)); height:auto; display:block; background:#fff; object-fit:contain;">
+  </div>
 
   <h1 class="abs h-display title">Домашний хлеб<br>
   сделанный своими<br>
